@@ -1,0 +1,29 @@
+{% extends 'menuapp/base.html' %}
+{% block title %}Reservar mesa{% endblock %}
+
+{% block content %}
+<h2>Reservar mesa</h2>
+
+<form method="post">
+    {% csrf_token %}
+    <label for="mesa">Mesa:</label>
+    <select name="mesa" id="mesa" required>
+        {% for mesa in mesas %}
+        <option value="{{ mesa.id }}">Mesa {{ mesa.numero }} (cap. {{ mesa.capacidad }})</option>
+        {% endfor %}
+    </select>
+
+    <label for="slot">Franja horaria:</label>
+    <select name="slot" id="slot" required>
+        {% for slot in franjas %}
+        <option value="{{ slot.id }}">{{ slot.hora_inicio }} – {{ slot.hora_fin }}</option>
+        {% endfor %}
+    </select>
+
+    <button type="submit">Reservar</button>
+</form>
+
+{% if mensaje %}
+<p style="color:green;">{{ mensaje }}</p>
+{% endif %}
+{% endblock %}

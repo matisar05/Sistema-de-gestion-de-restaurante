@@ -1,0 +1,30 @@
+{% extends 'menuapp/base.html' %}
+{% block title %}Crear pedido{% endblock %}
+
+{% block content %}
+<h2>Crear pedido</h2>
+<form method="post">
+    {% csrf_token %}
+    <table>
+        <tr>
+            <th>Producto</th>
+            <th>Precio</th>
+            <th>Cantidad</th>
+        </tr>
+        {% for producto in productos %}
+        <tr>
+            <td>{{ producto.nombre }}</td>
+            <td>${{ producto.precio }}</td>
+            <td>
+                <input type="number" name="qty_{{ producto.id }}" min="0" max="{{ producto.stock }}" value="0">
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+    <button type="submit">Confirmar pedido</button>
+</form>
+
+{% if exito %}
+<p style="color:green;">Pedido creado con éxito.</p>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <title>{% block title %}Restaurante{% endblock %}</title>
+
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/style.css' %}" />
+  </head>
+
+  <body>
+    <h1>Restaurante</h1>
+
+    <nav>
+      <a href="{% url 'productos' %}">Productos</a> |
+      <a href="{% url 'crear_pedido' %}">Crear pedido</a> |
+      <a href="{% url 'reservar_mesa' %}">Reservar mesa</a> | {% if
+      user.is_authenticated %}
+      <form action="{% url 'logout' %}" method="post" style="display: inline">
+        {% csrf_token %}
+        <button
+          type="submit"
+          style="
+            background: none;
+            border: none;
+            color: #0077cc;
+            cursor: pointer;
+          "
+        >
+          Cerrar sesión
+        </button>
+      </form>
+      {% else %}
+      <a href="{% url 'login' %}">Iniciar sesión</a>
+      {% endif %}
+    </nav>
+
+    <hr />
+
+    {% block content %}{% endblock %}
+  </body>
+</html>

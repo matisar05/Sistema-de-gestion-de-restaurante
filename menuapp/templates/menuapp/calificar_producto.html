@@ -1,0 +1,26 @@
+{% extends 'menuapp/base.html' %}
+{% block title %}Calificar {{ producto.nombre }}{% endblock %}
+
+{% block content %}
+<h2>Calificar {{ producto.nombre }}</h2>
+
+<form method="post">
+    {% csrf_token %}
+
+    <label for="rating">Puntuación (1–5):</label>
+    <select name="rating" id="rating">
+        {% for i in '12345' %}
+        <option value="{{ i }}">{{ i }}</option>
+        {% endfor %}
+    </select>
+
+    <label for="comment">Comentario:</label>
+    <textarea name="comment" id="comment" rows="4"></textarea>
+
+    <button type="submit">Enviar calificación</button>
+</form>
+
+{% if mensaje %}
+<p style="color:green;">{{ mensaje }}</p>
+{% endif %}
+{% endblock %}
