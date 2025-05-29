@@ -1,30 +1,33 @@
 {% extends 'menuapp/base.html' %}
-{% block title %}Crear pedido{% endblock %}
 
+{% load static %}
+{% load crispy_forms_tags %}
+
+{% block title %} Pedido - Restaurante Facha{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/styles.css' %}">
+{% endblock %}
 {% block content %}
-<h2>Crear pedido</h2>
-<form method="post">
+<div class="container mt-5">
+  <h2 class="text-center mb-4">Pedido</h2>
+  <form method="POST">
     {% csrf_token %}
-    <table>
-        <tr>
-            <th>Producto</th>
-            <th>Precio</th>
-            <th>Cantidad</th>
-        </tr>
+  
+    <div class="mb-3">
+      <label for="productos" class="form-label">Seleccioná tus productos:</label>
+      <select name="productos" id="productos" class="form-select" multiple required>
         {% for producto in productos %}
-        <tr>
-            <td>{{ producto.nombre }}</td>
-            <td>${{ producto.precio }}</td>
-            <td>
-                <input type="number" name="qty_{{ producto.id }}" min="0" max="{{ producto.stock }}" value="0">
-            </td>
-        </tr>
+        <option value="{{ producto.id }}">
+          {{ producto.nombre }} - {{ producto.precio }}$
+        </option>
         {% endfor %}
-    </table>
-    <button type="submit">Confirmar pedido</button>
-</form>
-
-{% if exito %}
-<p style="color:green;">Pedido creado con éxito.</p>
-{% endif %}
+      </select>
+      <small class="form-text text-white">Para seleccionar mas de un producto mantenga presionado la tecla Ctrl.</small>
+    </div>
+  
+    <button type="submit" class="btn fw-bold w-100" style="background-color: #daa520; color: black;">Confirmar
+      Pedido</button>
+    </form>
+</div>
 {% endblock %}

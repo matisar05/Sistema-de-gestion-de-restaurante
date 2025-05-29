@@ -1,19 +1,33 @@
 {% extends 'menuapp/base.html' %}
-{% block title %}Productos{% endblock %}
+
+{% load static %}
+{% load crispy_forms_tags %}
+
+{% block title %}Carta - Restaurante Facha{% endblock %}
 
 {% block content %}
-<h2>Productos</h2>
+<section class="container py-5">
+    <h2 class="text-center mb-5">Nuestro Menú</h2>
 
-<div class="card-grid">
-    {% for producto in productos %}
-    <div class="card">
-        {% if producto.imagen %}
-        <img src="{{ producto.imagen.url }}" alt="{{ producto.nombre }}">
-        {% endif %}
-        <h3>{{ producto.nombre }}</h3>
-        <p>${{ producto.precio }}</p>
-        <a href="{% url 'producto_detalle' producto.id %}">Ver detalle</a>
+    {% if productos %}
+    <div class="row g-4">
+        {% for producto in productos %}
+        <div class="col-md-6 col-lg-4">
+            <div class="card h-100 shadow-sm border-0">
+                <div class="card-body">
+                    <h5 class="card-title fw-bold">{{ producto.nombre }}</h5>
+                    <p class="card-text mb-1">{{ producto.descripcion }}</p>
+                    <p class="text-muted fst-italic" style="font-size: 0.9rem;">
+                        {{ producto.descripcion_en }}
+                    </p>
+                    <p class="fw-semibold text-success mt-2">${{ producto.precio }}</p>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
     </div>
-    {% endfor %}
-</div>
+    {% else %}
+    <p class="text-center text-muted">No hay productos disponibles por el momento.</p>
+    {% endif %}
+</section>
 {% endblock %}

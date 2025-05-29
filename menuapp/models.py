@@ -1,5 +1,6 @@
 from django.db import models
 from django.contrib.auth.models import User
+from datetime import *
 
 # --- CATEGORÍA ---
 class Categoria(models.Model):
@@ -20,6 +21,7 @@ class ProductoCategoria(models.Model):
 class Producto(models.Model):
     nombre = models.CharField(max_length=100)
     descripcion = models.TextField()
+    descripcion_ing = models.TextField()
     precio = models.DecimalField(max_digits=8, decimal_places=2)
     stock = models.PositiveIntegerField(default=0)
     imagen = models.ImageField(upload_to='productos/', blank=True, null=True)
@@ -27,7 +29,7 @@ class Producto(models.Model):
     categorias = models.ManyToManyField(Categoria, through='ProductoCategoria', related_name='productos')
     
 
-    def _str_(self):
+    def __str__(self):
         return self.nombre
 
     @classmethod
@@ -62,23 +64,31 @@ class Calificacion(models.Model):
     puntuacion = models.IntegerField()
     comentario = models.TextField(blank=True, null=True)
 
+    def clean(self):
+        from django.core.exceptions import ValidationError
+        pedidos = Pedido.objects.filter(cliente=self.cliente, productos=self.producto)
+        if not pedidos.exists():
+            raise ValidationError('No puedes calificar un producto que no compraste.')
+
     class Meta:
         unique_together = ('usuario', 'producto')
 
 # --- FRANJA HORARIA ---
 class FranjaHoraria(models.Model):
+    nombre = models.CharField(max_length=100)
     hora_inicio = models.TimeField()
     hora_fin = models.TimeField()
 
-    def _str_(self):
-        return f"{self.hora_inicio} - {self.hora_fin}"
+    def __str__(self):
+        return f"{self.nombre} ({self.hora_inicio} - {self.hora_fin})"
+
 
 # --- MESA ---
 class Mesa(models.Model):
     numero = models.IntegerField(unique=True)
     capacidad = models.IntegerField()
     llena = models.BooleanField(default=False)
-
+    franjas = models.ManyToManyField('FranjaHoraria', related_name='mesas')
     def _str_(self):
         return f"Mesa {self.numero}"
 
@@ -101,8 +111,19 @@ class Reserva(models.Model):
     usuario = models.ForeignKey(User, on_delete=models.CASCADE)
     mesas = models.ManyToManyField(Mesa, related_name="reservas")
     franja_horaria = models.ForeignKey(FranjaHoraria, on_delete=models.CASCADE)
+    fecha = models.DateField()  # importante
+    hora_inicio = models.TimeField()
+    hora_fin = models.TimeField()
     estado = models.CharField(max_length=10, choices=ESTADOS_RESERVA, default='Pendiente')
     creada_el = models.DateTimeField(auto_now_add=True)
+
+    def save(self, *args, **kwargs):
+        # Si solo se elige hora_inicio y la duración es fija (ej: 2h), podemos setear hora_fin
+        if not self.hora_fin and self.hora_inicio:
+            dt_inicio = datetime.combine(self.fecha, self.hora_inicio)
+            dt_fin = dt_inicio + timedelta(hours=2)
+            self.hora_fin = dt_fin.time()
+        super().save(*args, **kwargs)
 
 # --- PEDIDO ---
 class Pedido(models.Model):

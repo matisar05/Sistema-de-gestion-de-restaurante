@@ -40,6 +40,14 @@ INSTALLED_APPS = [
     'menuapp'
 ]
 
+INSTALLED_APPS += [
+    'crispy_forms',
+    'crispy_bootstrap5',  # Solo si usás Bootstrap 5, opcional
+]
+
+CRISPY_ALLOWED_TEMPLATE_PACKS = "bootstrap5"
+CRISPY_TEMPLATE_PACK = "bootstrap5"
+
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
@@ -126,5 +134,5 @@ STATIC_URL = 'static/'
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
 # ruta a la que quieres ir tras iniciar sesión
-LOGIN_REDIRECT_URL = 'home'
-LOGOUT_REDIRECT_URL = 'home'  
+LOGIN_REDIRECT_URL = '/'
+LOGOUT_REDIRECT_URL = '/'  

@@ -1,26 +1,21 @@
 {% extends 'menuapp/base.html' %}
-{% block title %}Calificar {{ producto.nombre }}{% endblock %}
 
+{% load static %}
+{% load crispy_forms_tags %}
+
+{% block title %}Calificar Producto - Restaurante Facha{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/styles.css' %}">
+{% endblock %}
 {% block content %}
-<h2>Calificar {{ producto.nombre }}</h2>
-
-<form method="post">
+<div class="container mt-5">
+  <h2 class="text-center mb-4">Calificar Producto</h2>
+  <h4 class="text-center text-muted mb-3">{{ producto.nombre }}</h4>
+  <form method="POST" class="mx-auto" style="max-width: 500px;">
     {% csrf_token %}
-
-    <label for="rating">Puntuación (1–5):</label>
-    <select name="rating" id="rating">
-        {% for i in '12345' %}
-        <option value="{{ i }}">{{ i }}</option>
-        {% endfor %}
-    </select>
-
-    <label for="comment">Comentario:</label>
-    <textarea name="comment" id="comment" rows="4"></textarea>
-
-    <button type="submit">Enviar calificación</button>
-</form>
-
-{% if mensaje %}
-<p style="color:green;">{{ mensaje }}</p>
-{% endif %}
+    {{ form.as_p }}
+    <button type="submit" class="btn btn-warning w-100">Enviar Calificación</button>
+  </form>
+</div>
 {% endblock %}
