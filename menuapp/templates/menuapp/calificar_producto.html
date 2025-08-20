@@ -1,0 +1,73 @@
+{% extends "menuapp/base.html" %}
+{% load static %}
+{% block content %}
+
+<div class="container py-5 text-white">
+  <div class="row justify-content-center">
+    <div class="col-md-8">
+
+      <h2 class="mb-4 text-center">Calificar {{ producto.nombre }}</h2>
+
+      {% if mensaje %}
+      <div class="alert alert-success">{{ mensaje }}</div>
+      {% endif %}
+      {% if error %}
+      <div class="alert alert-danger">{{ error }}</div>
+      {% endif %}
+
+      <form method="post" class="bg-dark p-4 rounded shadow">
+        {% csrf_token %}
+
+        <div class="mb-3 text-center">
+          <label class="form-label d-block">Tu puntuación:</label>
+          <div class="rating" style="direction: rtl;">
+            {% for i in "54321" %}
+            {% if calificacion and calificacion.puntuacion|stringformat:"s" == i %}
+            <input type="radio" id="star{{ i }}" name="rating" value="{{ i }}" checked>
+            {% else %}
+            <input type="radio" id="star{{ i }}" name="rating" value="{{ i }}">
+            {% endif %}
+            <label for="star{{ i }}">&#9733;</label>
+            {% endfor %}
+          </div>
+        </div>
+
+        <div class="mb-3">
+          <label for="comment" class="form-label">Comentario:</label>
+          <textarea id="comment" name="comment" class="form-control"
+            rows="4">{{ calificacion.comentario|default_if_none:'' }}</textarea>
+        </div>
+
+        <div class="d-grid">
+          <button type="submit" class="btn btn-warning fw-bold">Enviar Calificación</button>
+        </div>
+      </form>
+
+      <div class="mt-4 text-center">
+        <a href="{% url 'productos' %}" class="text-info">← Volver al menú</a>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<style>
+  .rating input {
+    display: none;
+  }
+
+  .rating label {
+    font-size: 2rem;
+    color: lightgray;
+    cursor: pointer;
+    transition: color 0.2s;
+  }
+
+  .rating input:checked~label,
+  .rating label:hover,
+  .rating label:hover~label {
+    color: gold;
+  }
+</style>
+
+{% endblock %}

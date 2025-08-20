@@ -1,0 +1,25 @@
+{% extends 'menuapp/base.html' %}
+
+{% block title %}Perfil - Restaurante Facha{% endblock %}
+
+{% block content %}
+<div class="container mt-5 text-white">
+    <h2 class="text-center mb-4">Mi Perfil</h2>
+    <div class="row justify-content-center">
+        <div class="col-md-6 bg-dark p-4 rounded shadow">
+            <p><strong>Nombre de usuario:</strong> {{ user.username }}</p>
+            <p><strong>Email:</strong> {{ user.email }}</p>
+            <p><strong>Nombre completo:</strong> {{ user.first_name }} {{ user.last_name }}</p>
+            <p><strong>Rango:</strong>
+                {% if user.groups.all %}
+                {% for grupo in user.groups.all %}
+                {{ grupo.name }}{% if not forloop.last %}, {% endif %}
+                {% endfor %}
+                {% else %}
+                Sin rango asignado.
+                {% endif %}</p>
+            <p class="text-white">Accediste a esta sección porque estás autenticado.</p>
+        </div>
+    </div>
+</div>
+{% endblock %}

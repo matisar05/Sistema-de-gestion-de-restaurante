@@ -1,0 +1,102 @@
+{% extends 'menuapp/base.html' %}
+
+{% block title %}Panel Administrativo{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <h1 class="mb-4">Panel Administrativo</h1>
+
+    <div class="card bg-dark text-white mb-4">
+        <div class="card-body">
+            <h4 class="card-title text-white">Bienvenido, {{ user.username }}</h4>
+            <p class="card-text">
+                Rol:
+                {% if es_admin %}
+                Administrador
+                {% elif es_cajero %}
+                Cajero
+                {% else %}
+                Usuario sin permisos
+                {% endif %}
+            </p>
+        </div>
+    </div>
+
+    <div class="row g-4">
+
+        {% if es_admin %}
+        <div class="col-md-6">
+            <div class="card bg-secondary text-white">
+                <div class="card-body">
+                    <h5 class="card-title">Gestión de Usuarios</h5>
+                    <p class="card-text">Crear y modificar usuarios.</p>
+                    <a href="/admin/auth/user/" target="_blank" class="btn btn-warning">Administrar Usuarios</a>
+                </div>
+            </div>
+        </div>
+        {% endif %}
+
+        {% if es_cajero or es_admin %}
+        <div class="col-md-6">
+            <div class="card bg-secondary text-white">
+                <div class="card-body">
+                    <h5 class="card-title">Procesar Pedidos</h5>
+                    <p class="card-text">Revisar y marcar pedidos como atendidos.</p>
+                    <a href="{% url 'admin_gestionar_pedidos' %}" class="btn btn-warning">Ver Pedidos</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="card bg-secondary text-white">
+                <div class="card-body">
+                    <h5 class="card-title">Gestionar Mesas</h5>
+                    <p class="card-text">Crear, modificar o eliminar mesas.</p>
+                    <a href="{% url 'admin_mesas' %}" class="btn btn-warning">Ver Mesas</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="card bg-secondary text-white">
+                <div class="card-body">
+                    <h5 class="card-title">Gestionar Reservas</h5>
+                    <p class="card-text">Aceptar o rechazar reservas pendientes.</p>
+                    {% if reservas_pendientes %}
+                    <ul class="list-group">
+                        {% for reserva in reservas_pendientes %}
+                        <li class="list-group-item d-flex justify-content-between align-items-center">
+                            {{ reserva.usuario.username }} – {{ reserva.fecha }} – {{ reserva.franja_horaria }}
+                            <a href="{% url 'gestionar_reserva' reserva.id %}"
+                                class="btn btn-sm btn-light">Gestionar</a>
+                        </li>
+                        {% endfor %}
+                    </ul>
+                    {% else %}
+                    <p>No hay reservas pendientes.</p>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+        {% endif %}
+
+        {# Nuevo bloque: sólo para administradores #}
+        {% if es_admin %}
+        <div class="col-md-6">
+            <div class="card bg-secondary text-white">
+                <div class="card-body">
+                    <h5 class="card-title">Gestionar Productos</h5>
+                    <p class="card-text">Crear, editar o eliminar productos.</p>
+                    <a href="{% url 'admin_gestionar_productos' %}" class="btn btn-warning">Ver Productos</a>
+                </div>
+            </div>
+        </div>
+        {% endif %}
+
+    </div>
+
+    <div class="mt-4">
+        <a href="{% url 'home' %}" class="btn btn-outline-light">Volver a la página principal</a>
+    </div>
+</div>
+{% endblock %}

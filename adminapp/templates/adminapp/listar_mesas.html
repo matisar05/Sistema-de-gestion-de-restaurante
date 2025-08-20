@@ -1,0 +1,37 @@
+{% extends 'menuapp/base.html' %}
+
+{% block title %}Gestionar Mesas{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <h2>Gestión de Mesas</h2>
+
+    <a href="{% url 'admin_crear_mesa' %}" class="btn btn-success mb-3">Crear Nueva Mesa</a>
+
+    <table class="table table-dark">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Número</th>
+                <th>Capacidad</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for mesa in mesas %}
+            <tr>
+                <td>{{ mesa.id }}</td>
+                <td>{{ mesa.numero }}</td>
+                <td>{{ mesa.capacidad }}</td>
+                <td>
+                    <a href="{% url 'admin_editar_mesa' mesa.id %}" class="btn btn-warning btn-sm">Editar</a>
+                    <a href="{% url 'admin_eliminar_mesa' mesa.id %}" class="btn btn-danger btn-sm">Eliminar</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <a href="{% url 'panel_admin' %}" class="btn btn-secondary">Volver al Panel</a>
+</div>
+{% endblock %}

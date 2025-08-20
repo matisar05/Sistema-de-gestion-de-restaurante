@@ -1,0 +1,21 @@
+{% extends 'menuapp/base.html' %}
+
+{% block content %}
+<div class="container mt-5">
+    <!-- Título de confirmación -->
+    <h1 class="text-warning mb-4">Eliminar Producto</h1>
+    <div class="card bg-dark text-white p-4 mb-4">
+        <p class="mb-0">
+            ¿Estás seguro de que deseas eliminar el producto
+            <strong class="text-danger">"{{ producto.nombre }}"</strong>?
+        </p>
+    </div>
+    <form method="post">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-danger me-2">Sí, eliminar</button>
+        <a href="{% url 'admin_gestionar_productos' %}" class="btn btn-secondary">
+            Cancelar
+        </a>
+    </form>
+</div>
+{% endblock %}

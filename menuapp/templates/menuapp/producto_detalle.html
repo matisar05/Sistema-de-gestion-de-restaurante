@@ -1,0 +1,82 @@
+{% extends 'menuapp/base.html' %}
+
+{% load static %}
+{% load crispy_forms_tags %}
+
+{% block title %} Detalle del Producto - Restaurante Facha {% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/styles.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="card mb-4 shadow">
+  <!-- Imagen -->
+  {% if producto.imagen and producto.imagen.url %}
+    <img src="{{ producto.imagen.url }}" class="card-img-top img-fluid"
+      style="max-width: 600px; height: auto; display: block; margin: 0 auto;" alt="{{ producto.nombre }}">
+  {% else %}
+    <div class="text-center p-3">
+      <p class="text-muted">Este producto no tiene imagen.</p>
+    </div>
+  {% endif %}
+
+  <div class="card-body">
+    <h2 class="card-title text-white">{{ producto.nombre }}</h2>
+
+    <p class="card-text"><strong>Descripción (ES):</strong> {{ producto.descripcion }}</p>
+    <p class="card-text"><strong>Descripción (EN):</strong> {{ producto.descripcion_ing }}</p>
+    <p class="card-text"><strong>Precio:</strong> ${{ producto.precio }}</p>
+
+    <!-- Promedio de calificaciones -->
+    {% with promedio=producto.calificacion_set.aggregate|default_if_none:'' %}
+    {% if promedio.puntuacion__avg %}
+    <p class="card-text"><strong>Promedio de calificación:</strong> {{ promedio.puntuacion__avg|floatformat:1 }} ⭐</p>
+    {% endif %}
+    {% endwith %}
+  </div>
+</div>
+
+<!-- Reseñas -->
+<div class="mt-4">
+  <h4 class="text-white">Reseñas de usuarios:</h4>
+  <ul class="list-group">
+    {% for cal in producto.calificacion_set.all %}
+    <li class="list-group-item">
+      <strong>{{ cal.usuario.username }}</strong>: {{ cal.puntuacion }} ⭐
+      <br>
+      <em>{{ cal.comentario }}</em>
+    </li>
+    {% empty %}
+    <li class="list-group-item">Aún no hay reseñas.</li>
+    {% endfor %}
+  </ul>
+</div>
+
+<!--Botón para calificar -->
+{% if user.is_authenticated %}
+<div class="mt-4">
+  <a href="{% url 'calificar_producto' producto.id %}" class="btn btn-warning">Calificar este producto</a>
+</div>
+{% endif %}
+
+<!-- Navegación -->
+<div class="d-flex justify-content-between mt-4">
+  {% if anterior %}
+  <a href="{% url 'producto_detalle' anterior.id %}" class="btn btn-outline-primary">&larr; {{ anterior.nombre }}</a>
+  {% else %}
+  <span></span>
+  {% endif %}
+
+  {% if siguiente %}
+  <a href="{% url 'producto_detalle' siguiente.id %}" class="btn btn-outline-primary">{{ siguiente.nombre }} &rarr;</a>
+  {% else %}
+  <span></span>
+  {% endif %}
+</div>
+
+<!-- Volver -->
+<div class="mt-4">
+  <a href="{% url 'productos' %}" class="btn btn-secondary">Volver al Menú</a>
+</div>
+{% endblock %}

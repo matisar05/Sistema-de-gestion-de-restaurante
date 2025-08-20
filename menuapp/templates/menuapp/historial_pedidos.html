@@ -1,0 +1,30 @@
+{% extends 'menuapp/base.html' %}
+
+{% block title %}Historial de Pedidos - Restaurante Facha{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <h2 class="mb-4 text-center">Historial de Pedidos</h2>
+
+    {% if pedidos %}
+        <ul class="list-group">
+            {% for pedido in pedidos %}
+                <li class="list-group-item mb-3">
+                    <h5 class="mb-1">Pedido #{{ pedido.id }} - {{ pedido.creado_el|date:"d/m/Y H:i" }}</h5>
+                    <p class="mb-1"><strong>Estado:</strong> {{ pedido.estado }}</p>
+                    <p class="mb-1"><strong>Productos:</strong></p>
+                    <ul>
+                        {% for producto in pedido.productos.all %}
+                            <li>{{ producto.nombre }}</li>
+                        {% endfor %}
+                    </ul>
+                </li>
+            {% endfor %}
+        </ul>
+    {% else %}
+    <div class="card-body">
+          <p class="card-text text-white">No hay notificaciones.</p>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

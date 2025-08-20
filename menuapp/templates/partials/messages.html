@@ -1,0 +1,12 @@
+{% if messages %}
+<div class="d-flex justify-content-center mt-4">
+    <div style="width: 100%; max-width: 600px;">
+        {% for message in messages %}
+        <div class="alert alert-{{ message.tags }} text-center fw-bold fs-5 shadow"
+            style="border: none; border-radius: 0.5rem;">
+            {{ message }}
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endif %}

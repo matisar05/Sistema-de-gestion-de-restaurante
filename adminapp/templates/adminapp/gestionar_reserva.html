@@ -1,0 +1,25 @@
+{% extends 'menuapp/base.html' %}
+
+{% block title %}Gestionar Reserva{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <h2>Gestión de Reserva</h2>
+
+    <div class="card bg-dark text-white mb-4">
+        <div class="card-body">
+            <p><strong>Usuario:</strong> {{ reserva.usuario.username }}</p>
+            <p><strong>Fecha:</strong> {{ reserva.fecha }}</p>
+            <p><strong>Hora:</strong> {{ reserva.hora_inicio }} - {{ reserva.hora_fin }}</p>
+            <p><strong>Estado actual:</strong> {{ reserva.estado }}</p>
+
+            <form method="post">
+                {% csrf_token %}
+                <button type="submit" name="accion" value="aceptar" class="btn btn-success">Aceptar</button>
+                <button type="submit" name="accion" value="rechazar" class="btn btn-danger">Rechazar</button>
+                <a href="{% url 'panel_admin' %}" class="btn btn-secondary">Volver</a>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

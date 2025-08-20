@@ -1,0 +1,58 @@
+{% extends 'menuapp/base.html' %}
+
+{% block content %}
+<div class="container mt-5">
+    <!-- Título principal -->
+    <h1 class="text-warning mb-4">Gestión de Productos</h1>
+
+    <!-- Botón de nuevo -->
+    <div class="mb-4">
+        <a href="{% url 'admin_crear_producto' %}" class="btn btn-success">
+            + Nuevo Producto
+        </a>
+    </div>
+
+    <!-- Tabla -->
+    <table class="table table-striped bg-light rounded">
+        <thead class="table-dark">
+            <tr>
+                <th>ID</th>
+                <th>Nombre</th>
+                <th>Precio</th>
+                <th>Categorías</th>
+                <th>Disponible</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for producto in productos %}
+            <tr>
+                <td>{{ producto.id }}</td>
+                <td>{{ producto.nombre }}</td>
+                <td>${{ producto.precio }}</td>
+                <td>
+                    {% for cat in producto.categorias.all %}
+                    {{ cat.nombre }}{% if not forloop.last %}, {% endif %}
+                    {% endfor %}
+                </td>
+                <td>{{ producto.disponible|yesno:"Sí,No" }}</td>
+                <td>
+                    <a href="{% url 'admin_editar_producto' producto.id %}" class="btn btn-sm btn-primary">
+                        Editar
+                    </a>
+                    <a href="{% url 'admin_eliminar_producto' producto.id %}" class="btn btn-sm btn-danger">
+                        Eliminar
+                    </a>
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="6" class="text-center py-4">
+                    No hay productos cargados.
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

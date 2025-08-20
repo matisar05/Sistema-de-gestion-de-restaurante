@@ -1,0 +1,61 @@
+{% extends 'menuapp/base.html' %}
+{% load static %}
+
+{% block title %}Inicio - Restaurante Facha{% endblock %}
+
+{% block content %}
+<style>
+    .hero {
+        background-image: url("{% static 'img/restaurante.jpg' %}");
+        background-size: cover;
+        background-position: center;
+        height: 60vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        text-shadow: 2px 2px 6px black;
+        text-align: center;
+    }
+
+    .hero h1 {
+        font-size: 3rem;
+        font-weight: bold;
+    }
+
+    .hero p {
+        font-size: 1.2rem;
+    }
+</style>
+
+<div class="hero">
+    <div>
+        <h1>Bienvenido a Restaurante Facha</h1>
+        <p>Terrible facha los que atienden, cocinan, y los integrantes del grupo 6.</p>
+        <a href="{% url 'productos' %}" class="btn btn-light btn-lg m-2">Ver Menú</a>
+        <a href="{% url 'reservar' %}" class="btn btn-warning btn-lg m-2">Reservar Mesa</a>
+    </div>
+</div>
+
+<section class="text-center my-5">
+    <h2>¿Por qué elegirnos?</h2>
+    <div class="row justify-content-center mt-4">
+        <div class="col-md-3">
+            <h5>Calidad</h5>
+            <p>Contamos con ingredientes frescos y de alta calidad.</p>
+        </div>
+        <div class="col-md-3">
+            <h5>Rapidez</h5>
+            <p>Reservas en segundos, pedidos sin demoras.</p>
+        </div>
+        <div class="col-md-3">
+            <h5>Atención</h5>
+            <p>Una experiencia que te hace volver.</p>
+        </div>
+        <div class="col-md-3">
+            <h5>Razones para volver a visitarnos</h5>
+            <p>Somos terribles facheros no hay más.</p>
+        </div>
+    </div>
+</section>
+{% endblock %}

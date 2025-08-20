@@ -1,0 +1,17 @@
+{% extends 'menuapp/base.html' %}
+
+{% block title %}Eliminar Mesa{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <h2>Eliminar Mesa</h2>
+
+    <p>¿Estás seguro que deseas eliminar la mesa número {{ mesa.numero }}?</p>
+
+    <form method="post">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-danger">Sí, eliminar</button>
+        <a href="{% url 'admin_mesas' %}" class="btn btn-secondary">Cancelar</a>
+    </form>
+</div>
+{% endblock %}
